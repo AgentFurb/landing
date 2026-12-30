@@ -1,64 +1,61 @@
 <script setup lang="ts">
-import { ref, onMounted, watch } from 'vue'
+import { ref, watch } from 'vue'
 
 import Navbar from './components/NavbarSection.vue'
 import Footer from './components/FooterSection.vue'
 import HexagonBackground from './components/HexagonBackground.vue'
 
+// Types
+import type { Theme } from './main.ts'
+
 // Theme state
-const theme = ref('dark')
+// const theme = ref('dark')
 
 // Projects
 const projects = [
   {
-    name: 'TheList',
-    url: '#',
+    name: 'TheList.',
+    url: 'https://www.thelist.ferdydev.com',
   },
   {
-    name: 'NextUp',
+    name: 'NextUp.',
   },
   {
-    name: 'Zero Section',
+    name: 'Zero Section.',
   },
   {
-    name: 'E-Commerce',
+    name: 'TheStore.',
+  },
+  {
+    name: 'TheBoard.',
   },
 ]
 
-// Load saved theme
-onMounted(() => {
-  let savedTheme = null
+// Theme initialization
+const savedTheme = localStorage.getItem('theme')
 
-  try {
-    savedTheme = localStorage.getItem('ferdy-theme')
-  } catch {
-    // Storage may be unavailable
-  }
+const systemTheme: Theme = window.matchMedia('(prefers-color-scheme: dark)').matches
+  ? 'dark'
+  : 'light'
 
-  theme.value = ['dark', 'light'].includes(savedTheme)
-    ? savedTheme
-    : window.matchMedia('(prefers-color-scheme: light)').matches
-      ? 'light'
-      : 'dark'
-})
+// Validate saved theme before using it
+const initialTheme: Theme =
+  savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : systemTheme
 
-// Update and save theme
+const theme = ref<Theme>(initialTheme)
+
+// Apply and save theme
 watch(
   theme,
-  (value) => {
-    document.documentElement.dataset.theme = value
-
-    try {
-      localStorage.setItem('ferdy-theme', value)
-    } catch {
-      // Storage may be unavailable
-    }
+  (newTheme) => {
+    document.documentElement.dataset.theme = newTheme
+    localStorage.setItem('theme', newTheme)
   },
   { immediate: true },
 )
 
-// Theme switcher
-function toggleTheme() {
+// Toggle theme
+function toggleTheme(): void {
   theme.value = theme.value === 'dark' ? 'light' : 'dark'
 }
 </script>

@@ -32,6 +32,9 @@ library.add(
   faBluesky,
 )
 
+// Available website themes
+export type Theme = 'light' | 'dark'
+
 const app = createApp(App)
 
 // Make the component available throughout the application.
