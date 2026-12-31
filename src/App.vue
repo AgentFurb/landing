@@ -77,7 +77,7 @@ function toggleTheme(): void {
 
       <h2>Full-Stack Developer</h2>
 
-      <p class="description">Creating thoughtful digital experiences for everyone.</p>
+      <p class="description">Creating digital experiences for everyone.</p>
 
       <!-- Projects -->
       <p class="projects-label">Explore my projects</p>

@@ -40,7 +40,7 @@ const socials = [
   <footer>
     <!-- Copyright and slogan -->
     <div class="footer-copy">
-      <span> © {{ year }} Ferdy Hommeles. All rights reserved. </span>
+      <span> © {{ year }} Ferdy Hommeles. </span>
 
       <span>
         Designed with purpose.

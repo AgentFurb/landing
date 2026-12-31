@@ -103,37 +103,6 @@ a:focus-visible {
   height: 100%;
   display: block;
 }
-.glow {
-  position: absolute;
-  z-index: -1;
-
-  width: 600px;
-  height: 600px;
-
-  border-radius: 50%;
-
-  background: var(--accent);
-
-  filter: blur(140px);
-  opacity: 0.12;
-
-  right: -200px;
-  top: 5%;
-
-  pointer-events: none;
-}
-
-.glow.two {
-  background: var(--visor);
-
-  left: -240px;
-  right: auto;
-
-  top: auto;
-  bottom: -320px;
-
-  opacity: 0.08;
-}
 header {
   padding: 35px clamp(24px, 6vw, 100px);
   display: flex;
