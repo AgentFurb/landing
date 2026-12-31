@@ -16,10 +16,7 @@ const emit = defineEmits(['toggle-theme'])
 
     <div class="header-actions">
       <!-- Development status -->
-      <div class="status">
-        <span class="dot"></span>
-        Work in progress
-      </div>
+      <div class="status">Work in progress</div>
 
       <!-- Theme switcher -->
       <button

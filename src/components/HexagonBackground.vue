@@ -11,23 +11,7 @@ import { ref, onMounted, onUnmounted } from 'vue'
 | Vue manages the component lifecycle.
 | Canvas draws and animates the hexagons.
 |
-| Color scheme:
-| - Normal hexagons: Spartan green
-| - Hover illumination: Energy-shield cyan
-| - Click ripple: Amber
-|
 | Most visual settings can be changed in CONFIG.
-|
-*/
-
-/*
-|--------------------------------------------------------------------------
-| 1. TYPESCRIPT INTERFACES
-|--------------------------------------------------------------------------
-|
-| These interfaces describe the structure of our data.
-|
-| TypeScript uses them to detect mistakes while developing.
 |
 */
 
@@ -54,7 +38,7 @@ interface Ripple {
 
 /*
 |--------------------------------------------------------------------------
-| 2. CUSTOMIZATION SETTINGS
+|  CUSTOMIZATION SETTINGS
 |--------------------------------------------------------------------------
 |
 | You can safely change these values.
@@ -128,7 +112,7 @@ const CONFIG = {
 
 /*
 |--------------------------------------------------------------------------
-| 3. VUE REFERENCES
+|  VUE REFERENCES
 |--------------------------------------------------------------------------
 */
 
@@ -150,7 +134,7 @@ let cleanup: () => void = () => {}
 
 /*
 |--------------------------------------------------------------------------
-| 4. COMPONENT INITIALIZATION
+|  COMPONENT INITIALIZATION
 |--------------------------------------------------------------------------
 */
 
@@ -173,7 +157,7 @@ onMounted(() => {
 
   /*
   |--------------------------------------------------------------------------
-  | 5. ANIMATION STATE
+  |  ANIMATION STATE
   |--------------------------------------------------------------------------
   */
 
@@ -204,7 +188,7 @@ onMounted(() => {
 
   /*
   |--------------------------------------------------------------------------
-  | 6. GRID SPACING
+  |  GRID SPACING
   |--------------------------------------------------------------------------
   |
   | Spacing is calculated automatically.
@@ -224,7 +208,7 @@ onMounted(() => {
 
   /*
   |--------------------------------------------------------------------------
-  | 7. DRAW A HEXAGON PATH
+  |  DRAW A HEXAGON PATH
   |--------------------------------------------------------------------------
   |
   | A hexagon has six corners.
@@ -259,7 +243,7 @@ onMounted(() => {
 
   /*
   |--------------------------------------------------------------------------
-  | 8. GENERATE THE HEXAGON GRID
+  |  GENERATE THE HEXAGON GRID
   |--------------------------------------------------------------------------
   |
   | This function:
@@ -320,7 +304,7 @@ onMounted(() => {
 
   /*
   |--------------------------------------------------------------------------
-  | 9. DRAW THE BACKGROUND
+  |  DRAW THE BACKGROUND
   |--------------------------------------------------------------------------
   |
   | This is the main rendering function.

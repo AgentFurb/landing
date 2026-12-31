@@ -8,26 +8,27 @@ import HexagonBackground from './components/HexagonBackground.vue'
 // Types
 import type { Theme } from './main.ts'
 
-// Theme state
-// const theme = ref('dark')
-
 // Projects
 const projects = [
   {
     name: 'TheList.',
-    url: 'https://www.thelist.ferdydev.com',
+    url: 'https://thelist.ferdydev.com/',
   },
   {
     name: 'NextUp.',
+    url: '',
   },
   {
     name: 'Zero Section.',
+    url: '',
   },
   {
-    name: 'TheStore.',
+    name: 'Gumbo.',
+    url: '',
   },
   {
-    name: 'TheBoard.',
+    name: 'TaskForge.',
+    url: '',
   },
 ]
 
@@ -65,10 +66,6 @@ function toggleTheme(): void {
     <!-- Interactive background -->
     <HexagonBackground />
 
-    <!-- Background glows -->
-    <div class="glow"></div>
-    <div class="glow two"></div>
-
     <!-- Navigation -->
     <Navbar :theme="theme" @toggle-theme="toggleTheme" />
 
@@ -88,7 +85,7 @@ function toggleTheme(): void {
       <div class="projects">
         <template v-for="project in projects" :key="project.name">
           <!-- Active project -->
-          <a v-if="project.url" class="project active" :href="project.url">
+          <a v-if="project.url" class="project active" target="_blank" :href="project.url">
             <span>{{ project.name }}</span>
 
             <font-awesome-icon icon="arrow-up-right-from-square" aria-hidden="true" />
